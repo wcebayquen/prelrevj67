@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Java Quiz Bank (300)</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#0f1a2e;--card:#111f3a;--text:#e7eefc;--muted:#a9b7d0;--accent:#6aa9ff;--good:#4ade80;--bad:#fb7185;--line:#213457;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 600px at 20% 0%, #13284f 0%, var(--bg) 55%);color:var(--text);}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(106,169,255,.15);}
+    h1{font-size:18px;margin:0;}
+    .sub{color:var(--muted);font-size:13px;margin-top:2px;}
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+    button{border:1px solid var(--line);background:rgba(17,31,58,.55);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;}
+    button:hover{border-color:rgba(106,169,255,.6);}
+    button.primary{background:rgba(106,169,255,.18);border-color:rgba(106,169,255,.6);}
+    button:disabled{opacity:.5;cursor:not-allowed;}
+    .card{background:rgba(17,31,58,.55);border:1px solid var(--line);border-radius:18px;padding:18px;}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    @media (min-width:860px){.grid{grid-template-columns:1.1fr .9fr;}}
+    label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px;}
+    select,input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(15,26,46,.9);color:var(--text);outline:none;}
+    .hint{color:var(--muted);font-size:13px;margin-top:10px;}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(106,169,255,.12);border:1px solid rgba(106,169,255,.25);color:var(--text);font-size:12px;}
+    pre{white-space:pre-wrap;word-wrap:break-word;background:rgba(15,26,46,.9);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;line-height:1.45;}
+    .qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+    .options{display:grid;gap:10px;margin-top:12px;}
+    .opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(15,26,46,.55);cursor:pointer;}
+    .opt input{width:auto;margin-top:3px;}
+    .opt.correct{border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.12);}
+    .opt.wrong{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.12);}
+    .explain{margin-top:12px;border-left:3px solid rgba(106,169,255,.55);padding:10px 12px;background:rgba(15,26,46,.45);border-radius:12px;color:var(--text);}
+    .footerbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;}
+    .small{font-size:12px;color:var(--muted);}
+    .inputline{display:flex;gap:10px;align-items:center;margin-top:12px;}
+    .inputline input{flex:1;}
+    .status{margin-top:10px;font-weight:700;}
+    .status.good{color:var(--good);}
+    .status.bad{color:var(--bad);}
+    .divider{height:1px;background:var(--line);margin:14px 0;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <h1>Java Quiz Bank</h1>
+          <div class="sub">300 items • MCQ + “type the missing line” • options + order randomised each run</div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button id="homeBtn" class="primary" type="button">Home</button>
+        <button id="flashBtn" type="button">Flashcards</button>
+      </div>
+    </div>
+
+    <div id="screen"></div>
+
+    <div class="hint">Tip: For typing items, spacing isn’t important, but Java syntax is. Semicolons matter.</div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
